@@ -1,0 +1,38 @@
+experiment:
+  experiment_id: Demo_Experiment_003
+  protocol: universal
+  manifest: ../../examples/manifests/experiment_manifest.example.universal.hto.csv
+  output_root: /path/to/Demo_Experiment_003
+
+references:
+  genome_index: /references/refdata-gex-GRCh38-2024-A
+  adt_feature_reference: /references/TotalSeq-C_feature_ref.csv
+  gex_frna_probe_set: null
+  hashing_reference: /references/hashing_reference.csv
+
+workflows:
+  scrnaseq:
+    revision: 4.2.0
+    aligner: cellrangermulti
+    skip_cellrangermulti_vdjref: true
+    skip_cellbender: true
+  scdownstream:
+    revision: 9b46a2b66047781886d7b2f33dba63f586054872
+    qc_only: true
+    unify_gene_symbols: false
+    aggregate_isoforms: false
+    doublet_detection: scrublet,doubletdetection,scdblfinder
+    doublet_detection_threshold: 2
+    ambient_correction: soupx
+    cell_cycle_scoring: false
+    ambient_corrected_integration: false
+    tords: true
+    save_intermediates: true
+  hadge:
+    revision: fa0c1e2788710d2df8204eec6dd38819540cc4c5
+    mode: hashing
+    hash_tools: htodemux,hasheddrops,multiseq,gmm-demux,bff,hashsolo
+
+execution:
+  profile: docker
+  resume: true

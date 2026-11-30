@@ -1,0 +1,75 @@
+%%metro title: Hyper-CITE Data Processing Workflow
+%%metro line_order: definition
+%%metro diamond_style: straight
+%%metro center_ports: true
+%%metro compact_offsets: true
+%%metro mode: light
+%%metro style: nfcore
+%%metro line: hto | HTO/Hashing Data | #1976c9
+%%metro line: gex | GEX Data | #2ca25f
+%%metro line: adt | ADT/Protein Data | #e31a1c
+%%metro files: ab_in | FASTQ | ADT/HTO\nReads | banner
+%%metro files: gex_in | FASTQ | GEX\nReads | banner
+%%metro file: man_in | CSV | Experiment\nManifest
+%%metro file: con_in | YAML | Experiment\nConfig
+%%metro file: cr_out | HTML | cellranger\nWeb Summary
+%%metro file: down_out | HTML | QC\nReport
+%%metro file: mu_out_p | h5mu | Pool\nmuData Object
+%%metro files: mu_out_s | h5mu | Sample\nmuData Object
+%%metro file: seur_out_p | rds | Pool\nSeurat Object
+%%metro files: seur_out_s | rds | Sample\nSeurat Object
+
+
+graph LR
+     subgraph inputs [Inputs]
+        man_in[ ]
+        con_in[ ]
+        ab_in[ ]
+        gex_in[ ]
+        gex_in -->|gex| man_in
+        ab_in -->|hto,adt| man_in
+    end
+    subgraph align [Alignment]
+    	prepscrna[custom/prep_scrnaseq]
+        nfscrnaseq[nf-core/scrnaseq]
+        htopre[custom/hto_preprocessing]
+ 		con_in -->|gex,adt| prepscrna
+        man_in -->|gex,adt| prepscrna
+        prepscrna -->|gex,adt| nfscrnaseq
+    end
+	subgraph scdown [QC Filtering]
+    	prepdown[custom/prep_scdownstream]
+        scdown[nf-core/scdownstream]
+        nfscrnaseq -->|gex| prepdown
+        prepdown -->|gex| scdown
+    end
+    subgraph hadge [HTO Demultiplexing]
+        prephadge[custom/prep_hadge]
+        hadge[nf-core/hadge]
+        con_in -->|hto| htopre
+        man_in -->|hto| htopre
+        htopre -->|hto| prephadge
+        nfscrnaseq -->|gex| prephadge
+        prephadge -->|hto,gex| hadge
+        prephadge -->|hto,gex| hadge
+    end
+    subgraph mudata [Outputs]
+        mudatgen[custom/mudata_generation]
+        splitmu[custom/split_mudata]
+        seurat[custom/h5mu_to_seurat]
+        seurat2[custom/h5mu_to_seurat]
+        mu_out_p[ ]
+        mu_out_s[ ]
+        seur_out_p[ ]
+        seur_out_s[ ]
+        hadge -->|hto| mudatgen
+        nfscrnaseq -->|adt| mudatgen
+        scdown -->|gex| mudatgen
+        mudatgen -->|gex,adt,hto| splitmu
+        mudatgen -->|gex,adt,hto| seurat2
+        splitmu -->|gex,adt,hto| mu_out_s
+        splitmu -->|gex,adt,hto| seurat
+        seurat -->|gex,adt,hto| seur_out_s
+        mudatgen -->|gex,adt,hto| mu_out_p
+        seurat2 -->|gex,adt,hto| seur_out_p
+    end

@@ -1,0 +1,3 @@
+sample,fastq_1,fastq_2,feature_type
+DemoSample01,/path/to/fastqs/DemoSample01_gex_S1_L001_R1_001.fastq.gz,/path/to/fastqs/DemoSample01_gex_S1_L001_R2_001.fastq.gz,gex
+DemoSample01,/path/to/fastqs/DemoSample01_adt_S2_L001_R1_001.fastq.gz,/path/to/fastqs/DemoSample01_adt_S2_L001_R2_001.fastq.gz,ab

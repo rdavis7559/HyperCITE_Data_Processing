@@ -1,0 +1,3 @@
+experiment_id,meta_id,pool_id,sample_id,protocol,hto_enabled,gex_fastqs,ab_fastqs,probe_barcode,hashing_assignment
+Demo_Experiment_002,NA,NA,Sample1,universal,false,/fastq/Sample1_gex_fastqs,/fastq/Sample1_ab_fastqs,,
+Demo_Experiment_002,NA,NA,Sample2,universal,false,/fastq/Sample2_gex_fastqs,/fastq/Sample2_ab_fastqs,,

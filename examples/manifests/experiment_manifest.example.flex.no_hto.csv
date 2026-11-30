@@ -1,0 +1,5 @@
+experiment_id,meta_id,pool_id,sample_id,protocol,hto_enabled,gex_fastqs,ab_fastqs,probe_barcode,hashing_assignment
+Demo_Experiment_004,Meta1,NA,Sample1,flex,false,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,A-A01|A-B01|,
+Demo_Experiment_004,Meta1,NA,Sample2,flex,false,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,A-A02|A-B02|,
+Demo_Experiment_004,Meta2,NA,Sample3,flex,false,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,A-A01|A-B01|,
+Demo_Experiment_004,Meta2,NA,Sample4,flex,false,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,A-A02|A-B02|,

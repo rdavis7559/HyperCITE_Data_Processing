@@ -1,0 +1,12 @@
+{
+    "qc_only": true,
+    "unify_gene_symbols": false,
+    "aggregate_isoforms": false,
+    "doublet_detection": "solo,doubletdetection,scdblfinder",
+    "ambient_correction": "soupx",
+    "cell_cycle_scoring": false,
+    "doublet_detection_threshold": 2,
+    "ambient_corrected_integration": false,
+    "tords": true,
+    "save_intermediates": true
+}

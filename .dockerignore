@@ -1,0 +1,7 @@
+# Images only need the Dockerfiles and container entry points.
+# Do not send Nextflow work directories, H5AD/RDS outputs, or project data.
+*
+!containers/
+!containers/**
+!bin/
+!bin/**

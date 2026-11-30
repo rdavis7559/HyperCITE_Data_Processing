@@ -1,0 +1,35 @@
+# Runtime for calculating HADGE consensus and splitting pool-level MuData files.
+FROM python:3.12.5-slim-bookworm
+
+ARG MUDATA_VERSION=0.3.8
+ARG NUMPY_VERSION=1.26.4
+ARG PANDAS_VERSION=2.2.2
+ARG SCIPY_VERSION=1.14.1
+ARG H5PY_VERSION=3.16.0
+ARG ANNDATA_VERSION=0.10.8
+ARG MULTIQC_VERSION=1.35
+
+ENV PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    NUMEXPR_NUM_THREADS=1
+
+RUN python -m pip install --upgrade pip \
+    && python -m pip install \
+        "numpy==${NUMPY_VERSION}" \
+        "pandas==${PANDAS_VERSION}" \
+        "scipy==${SCIPY_VERSION}" \
+        "h5py==${H5PY_VERSION}" \
+        "anndata==${ANNDATA_VERSION}" \
+        "mudata==${MUDATA_VERSION}" \
+        "multiqc==${MULTIQC_VERSION}" \
+    && python -m pip check
+
+COPY bin/split_mudata.py /usr/local/bin/split_mudata.py
+RUN chmod 0755 /usr/local/bin/split_mudata.py \
+    && python /usr/local/bin/split_mudata.py --version
+
+ENTRYPOINT ["python", "/usr/local/bin/split_mudata.py"]

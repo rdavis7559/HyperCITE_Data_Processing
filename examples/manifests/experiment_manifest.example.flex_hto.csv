@@ -1,0 +1,17 @@
+experiment_id,meta_id,pool_id,sample_id,protocol,hto_enabled,gex_fastqs,ab_fastqs,probe_barcode,hashing_assignment
+Demo_Experiment_001,Meta1,Pool1,Sample1,flex,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,A-A01|A-B01|A-C01|A-D01,HTO-1
+Demo_Experiment_001,Meta1,Pool1,Sample2,flex,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,A-A01|A-B01|A-C01|A-D01,HTO-2
+Demo_Experiment_001,Meta1,Pool1,Sample3,flex,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,A-A01|A-B01|A-C01|A-D01,HTO-3
+Demo_Experiment_001,Meta1,Pool1,Sample4,flex,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,A-A01|A-B01|A-C01|A-D01,HTO-4
+Demo_Experiment_001,Meta1,Pool2,Sample5,flex,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,A-A02|A-B02|A-C02|A-D02,HTO-1
+Demo_Experiment_001,Meta1,Pool2,Sample6,flex,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,A-A01|A-B02|A-C02|A-D02,HTO-2
+Demo_Experiment_001,Meta1,Pool2,Sample7,flex,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,A-A02|A-B02|A-C02|A-D02,HTO-3
+Demo_Experiment_001,Meta1,Pool2,Sample8,flex,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,A-A02|A-B02|A-C02|A-D02,HTO-4
+Demo_Experiment_001,Meta2,Pool1,Sample9,flex,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,A-A01|A-B01|A-C01|A-D01,HTO-1
+Demo_Experiment_001,Meta2,Pool1,Sample10,flex,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,A-A01|A-B01|A-C01|A-D01,HTO-2
+Demo_Experiment_001,Meta2,Pool1,Sample11,flex,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,A-A01|A-B01|A-C01|A-D01,HTO-3
+Demo_Experiment_001,Meta2,Pool1,Sample12,flex,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,A-A01|A-B01|A-C01|A-D01,HTO-4
+Demo_Experiment_001,Meta2,Pool2,Sample13,flex,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,A-A02|A-B02|A-C02|A-D02,HTO-1
+Demo_Experiment_001,Meta2,Pool2,Sample14,flex,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,A-A01|A-B02|A-C02|A-D02,HTO-2
+Demo_Experiment_001,Meta2,Pool2,Sample15,flex,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,A-A02|A-B02|A-C02|A-D02,HTO-3
+Demo_Experiment_001,Meta2,Pool2,Sample16,flex,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,A-A02|A-B02|A-C02|A-D02,HTO-4

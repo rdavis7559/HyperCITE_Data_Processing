@@ -1,0 +1,2 @@
+sample,filtered,unfiltered,max_mito_percentage,log1p_total_counts_nmads
+DemoSample01,/path/to/experiment/filtered_matrix.h5ad,/path/to/experiment/raw_matrix.h5ad,15,0

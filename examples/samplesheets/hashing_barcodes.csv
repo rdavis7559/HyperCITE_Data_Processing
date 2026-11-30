@@ -1,0 +1,5 @@
+sample,multiplexed_sample_id,probe_barcode_ids,cmo_ids,description
+Comb_Data,Sample1,,HTO-1,Synthetic example sample 1
+Comb_Data,Sample2,,HTO-2,Synthetic example sample 2
+Comb_Data,Sample3,,HTO-3,Synthetic example sample 3
+Comb_Data,Sample4,,HTO-4,Synthetic example sample 4

@@ -1,0 +1,77 @@
+%%metro title: HTO Demultiplexing
+%%metro track_gap: 0.5
+%%metro line: hto_flex | HTO/Hashing Data | #1976c9
+%%metro line: gex_flex | GEX Data | #2ca25f
+%%metro line: adt_flex | ADT/Protein Data | #e31a1c
+%%metro dir: ab_input | MEX | GEX + HTO\nRaw Counts Matrix
+%%metro dir: gex_input | MEX | GEX + ADT\nRaw Counts Matrix
+%%metro files: filt_adata | h5ad | Filtered\nannData | banner
+%%metro files: amb_adata | h5ad | Ambient Corrected\nGEX annData | banner
+%%metro file: gzip | TAR | GEX\nCounts Matrix | banner
+%%metro file: hzip | TAR | HTO\nCounts Matrix | banner
+%%metro files: qc_adata | h5ad | QC Filtered\nannData | banner
+%%metro file: con_in1 | YAML | Experiment\nConfig
+%%metro file: con_in1 | CSV | Experiment\nManifest
+%%metro files: param | JSON | scdownstream\nParameters | banner
+%%metro file: samplesheet1 | CSV | HADGE\nSamplesheet
+%%metro file: samplesheet2 | CSV | Cell-Level\nHashing Assignment
+%%metro files: qc | HTML | Report | banner
+%%metro grid: hadge | 1,2
+%%metro grid: prep | 1,1
+%%metro grid: hto_pre | 0,0
+%%metro grid: scrna | 0,1
+%%metro grid: scdown | 0,2
+
+graph LR
+    subgraph hto_pre [custom/hto_preprocessing]
+    	ab_input[ ]
+    end
+    subgraph scrna [nf-core/scrnaseq]
+    	gex_input[ ]
+    end
+    subgraph scdown [nf-core/scdownstream]
+    	qc_adata[ ]
+    end
+    subgraph prep [custom/prep_hadge]
+    extract_gex[Extract GEX Counts]
+    extract_hto[Extract HTO Counts]
+    filter[Subset to QC Cells]
+    tar[Compress GEX/HTO Matrices]
+    con_in1[ ]
+    samplesheet1[ ]
+    gzip[gzip]
+    hzip[hzip]
+
+    con_in1 -->|hto_flex| extract_hto
+    con_in1 -->|gex_flex| extract_gex
+    extract_gex -->|gex_flex| filter
+    extract_hto -->|hto_flex| filter
+    filter -->|hto_flex,gex_flex| tar
+    tar -->|hto_flex,gex_flex| samplesheet1
+    samplesheet1 -->|hto_flex,gex_flex| gzip
+    gzip -->|hto_flex,gex_flex| hzip
+	end
+	subgraph hadge [nf-core/hadge]
+    	prep_seur[Seurat Object\nConversion]
+        htodemux[htodemux]
+    	hasheddrops[hasheddrops]
+        multiseq[multiseq]
+        gmm[gmm-demux]
+        bff[bff]
+        hashsolo[hashsolo]
+        samplesheet2[ ]
+        hzip -->|gex_flex,hto_flex| prep_seur
+        prep_seur -->|gex_flex,hto_flex| htodemux
+        hzip -->|gex_flex,hto_flex| hasheddrops
+        hasheddrops -->|gex_flex,hto_flex| multiseq
+        multiseq -->|gex_flex,hto_flex| gmm
+        gmm -->|gex_flex,hto_flex| bff
+        bff -->|gex_flex,hto_flex| hashsolo
+        
+        hashsolo -->|gex_flex,hto_flex| samplesheet2
+        htodemux -->|gex_flex,hto_flex| samplesheet2
+	end
+    ab_input -->|hto_flex,gex_flex| con_in1
+    gex_input -->|gex_flex,adt_flex| con_in1
+    qc_adata -->|gex_flex| con_in1
+

@@ -1,0 +1,56 @@
+%%metro title: Inputs
+%%metro track_gap: 0.5
+%%metro compact_offsets: true
+%%metro diamond_style: symmetric
+%%metro line_spread: bundle
+%%metro line: hto | HTO/Hashing Data | #1976c9
+%%metro line: gex | GEX Data | #2ca25f
+%%metro line: adt | ADT/Protein Data | #e31a1c
+%%metro line: param | Parameters | #000000
+%%metro files: ab_in | FASTQ | Protein\nReads | banner
+%%metro files: gex_in | FASTQ | RNA\nReads | banner
+%%metro dir: ab_dir | FASTQ | Protein\nDirectory
+%%metro dir: gex_dir | FASTQ | RNA\nDirectory
+%%metro file: sample | CSV | Sample\nMetaData
+%%metro file: man_in | CSV | Experiment\nManifest
+%%metro file: con_in | YAML | Experiment\nConfig
+%%metro dir: genome | Genome | Genome\nIndex
+%%metro file: ab_ref | CSV | ADT\nReference
+%%metro file: hto_ref | CSV | HTO\nReference
+%%metro file: scrna | JSON | nf-core/scrnaseq\nParameters | banner
+%%metro file: down | JSON | nf-core/scdownstream\nParameters | banner
+%%metro file: hadge | JSON | nf-core/hadge\nParameters | banner
+%%metro dir: genes | genes | 
+%%metro dir: fasta | fasta | 
+%%metro dir: star | star |
+%%metro file: json | JSON | reference | banner
+%%metro grid: man | 2,0
+
+graph LR
+     subgraph man [Experiment Manifest]
+        man_in[ ]
+        ab_in[ ]
+        gex_in[ ]
+        sample[ ]
+        sample -->|param| man_in
+        ab_in -->|adt,hto| ab_dir
+        ab_dir -->|adt,hto| man_in
+        gex_in -->|gex| gex_dir
+        gex_dir -->|gex| man_in
+    end
+    subgraph con [Experiment Config]
+        con_in[ ]
+        ab_in[ ]
+        gex_in[ ]
+        sample[ ]
+        genes -->|gex| genome
+        fasta -->|gex| genome
+        star -->|gex| genome
+        json -->|gex| genome
+        genome -->|gex| con_in
+        ab_ref -->|adt| con_in
+        hto_ref -->|hto| con_in
+        scrna -->|param| con_in
+        down -->|param| con_in
+        hadge -->|param| con_in
+    end

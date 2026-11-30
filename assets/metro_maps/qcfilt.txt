@@ -1,0 +1,48 @@
+%%metro title: QC Filtering
+%%metro center_ports: true
+%%metro compact_offsets: true
+%%metro track_gap: 0.5
+%%metro line: hto_flex | HTO/Hashing Data | #1976c9
+%%metro line: gex_flex | GEX Data | #2ca25f
+%%metro line: adt_flex | ADT/Protein Data | #e31a1c
+%%metro files: raw_adata | h5ad | Raw\nannData | banner
+%%metro files: filt_adata | h5ad | Filtered\nannData | banner
+%%metro files: amb_adata | h5ad | Ambient Corrected\nGEX annData | banner
+%%metro files: qc_adata | h5ad | QC Filtered\nannData | banner
+%%metro file: con_in1 | YAML | Experiment\nConfig
+%%metro file: con_in1 | CSV | Experiment\nManifest
+%%metro files: param | JSON | scdownstream\nParameters | banner
+%%metro file: samplesheet1 | CSV | scdownstream\nSamplesheet
+%%metro files: qc | HTML | Report | banner
+%%metro grid: prep | 1,0
+%%metro grid: prep_down | 1,1
+%%metro grid: scdown | 1,2
+
+
+graph LR
+    subgraph prep [nf-core/scrnaseq]
+    	raw_adata[ ]
+        filt_adata[ ]
+    end
+    subgraph prep_down [custom/prep_scdownstream]
+        con_in1 -->|gex_flex| samplesheet1
+       	samplesheet1 -->|gex_flex| param
+
+    end
+    subgraph scdown [nf-core/scdownstream]
+    	soupx[Ambient RNA Correction\n(SoupX)]
+        thresh[QC Thresholding\n(Scanpy)]
+        doublet[Doublet Filtering\n(solo | doubletdetection | scdblfinder)]
+        
+        raw_adata -->|gex_flex| soupx
+        filt_adata -->|gex_flex| soupx
+        param -->|gex_flex| soupx
+        soupx -->|gex_flex| thresh
+        soupx -->|gex_flex| amb_adata
+        thresh -->|gex_flex| doublet
+        doublet -->|gex_flex| MultiQC
+        MultiQC -->|gex_flex| qc
+        doublet -->|gex_flex| qc_adata
+    end
+
+

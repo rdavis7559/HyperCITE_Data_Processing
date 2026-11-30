@@ -1,0 +1,2 @@
+sample,filtered,unfiltered,max_mito_percentage,log1p_total_counts_nmads,symbol_col
+Meta1__Pool1,/path/to/HyperCITE_Data_Processing/hashdemo/scrnaseq/cellrangermulti/mtx_conversions/Meta1__Pool1/Meta1__Pool1_filtered_matrix.h5ad,/path/to/HyperCITE_Data_Processing/hashdemo/scrnaseq/cellrangermulti/mtx_conversions/Meta1__Pool1/Meta1__Pool1_raw_matrix.h5ad,15,0,gene_symbols

@@ -1,0 +1,5 @@
+sample,multiplexed_sample_id,probe_barcode_ids,cmo_ids,description
+PBMC_TotalSeqC,PBMC_TotalSeqC_C-A01,C-A01,,Human PBMCs labelled with cell surface antibodies usingTotalSeqC Human Universal Cocktail v2.0_rep1
+PBMC_TotalSeqC,PBMC_TotalSeqC_C-B01,C-B01,,Human PBMCs labelled with cell surface antibodies usingTotalSeqC Human Universal Cocktail v2.0_rep2
+PBMC_TotalSeqC,PBMC_TotalSeqC_C-C01,C-C01,,Human PBMCs labelled with cell surface antibodies usingTotalSeqC Human Universal Cocktail v2.0_rep3
+PBMC_TotalSeqC,PBMC_TotalSeqC_C-D01,C-D01,,Human PBMCs labelled with cell surface antibodies usingTotalSeqC Human Universal Cocktail v2.0_rep4

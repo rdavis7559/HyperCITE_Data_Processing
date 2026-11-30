@@ -1,0 +1,37 @@
+experiment:
+  experiment_id: Demo_Experiment_004
+  protocol: flex
+  manifest: ../../examples/manifests/experiment_manifest.example.flex.no_hto.csv
+  output_root: /path/to/Demo_Experiment_004
+
+references:
+  genome_index: /references/refdata-gex-GRCh38-2024-A
+  hla_genome_index: /references/refdata-gex-GRCh38-2024-A-hla
+  adt_feature_reference: /references/TotalSeq-C_feature_ref.csv
+  gex_frna_probe_set: /references/Chromium_Human_Transcriptome_Probe_Set_v2.0.0_GRCh38-2024-A.csv
+  hla_probe_set: /references/custom_hla_flex_v2_probe_set.csv
+  hla_probe_annotation: /references/hla_probe_annotation.tsv
+  hashing_reference: null
+
+workflows:
+  scrnaseq:
+    revision: 4.2.0
+    aligner: cellrangermulti
+    skip_cellrangermulti_vdjref: true
+    skip_cellbender: true
+  scdownstream:
+    revision: 9b46a2b66047781886d7b2f33dba63f586054872
+    qc_only: true
+    unify_gene_symbols: false
+    aggregate_isoforms: false
+    doublet_detection: scrublet,doubletdetection,scdblfinder
+    doublet_detection_threshold: 2
+    ambient_correction: soupx
+    cell_cycle_scoring: false
+    ambient_corrected_integration: false
+    tords: true
+    save_intermediates: true
+
+execution:
+  profile: docker
+  resume: true

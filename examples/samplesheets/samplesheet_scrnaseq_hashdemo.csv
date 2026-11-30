@@ -1,0 +1,4 @@
+sample,fastq_1,fastq_2,feature_type
+Meta1__Pool1,/path/to/HyperCITE_Data_Processing/hash_demo_data/ab_fastq/PBMC-ALL_60k_universal_HashAB1-4_BL_4tags_Rep1_ab_S1_L001_R1_001.fastq.gz,/path/to/HyperCITE_Data_Processing/hash_demo_data/ab_fastq/PBMC-ALL_60k_universal_HashAB1-4_BL_4tags_Rep1_ab_S1_L001_R2_001.fastq.gz,ab
+Meta1__Pool1,/path/to/HyperCITE_Data_Processing/hash_demo_data/ab_fastq/PBMC-ALL_60k_universal_HashAB1-4_BL_4tags_Rep1_ab_S1_L002_R1_001.fastq.gz,/path/to/HyperCITE_Data_Processing/hash_demo_data/ab_fastq/PBMC-ALL_60k_universal_HashAB1-4_BL_4tags_Rep1_ab_S1_L002_R2_001.fastq.gz,ab
+Meta1__Pool1,/path/to/HyperCITE_Data_Processing/hash_demo_data/ab_fastq/PBMC-ALL_60k_universal_HashAB1-4_BL_4tags_Rep1_ab_S1_L003_R1_001.fastq.gz,/path/to/HyperCITE_Data_Processing/hash_demo_data/ab_fastq/PBMC-ALL_60k_universal_HashAB1-4_BL_4tags_Rep1_ab_S1_L003_R2_001.fastq.gz,ab

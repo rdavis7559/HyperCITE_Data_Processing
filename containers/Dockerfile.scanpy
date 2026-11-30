@@ -1,0 +1,14 @@
+FROM python:3.12.5-slim-bookworm
+
+ENV PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN python -m pip install --upgrade pip && \
+    python -m pip install \
+        scanpy==1.10.2 \
+        anndata==0.10.8 \
+        pandas==2.2.2 \
+        h5py
+
+RUN python -m pip check

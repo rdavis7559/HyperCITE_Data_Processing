@@ -1,0 +1,29 @@
+# H5MU -> Seurat conversion runtime. Reuse the pinned Python stack from the
+# locally built MuData image and the pinned R stack from the H5AD image.
+FROM hypercite/mudata-generation:1.1.3 AS python_runtime
+
+FROM hypercite/h5ad-to-rds:scrnaseq-4.2.0
+
+ENV PATH=/opt/python/bin:$PATH \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    GOTO_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    NUMEXPR_NUM_THREADS=1
+
+COPY --from=python_runtime /usr/local/ /opt/python/
+RUN ln -s /opt/python/bin/python /usr/local/bin/python \
+    && python -m pip check \
+    && python -c "import anndata, h5py, mudata, multiqc; assert h5py.__version__ == '3.16.0'"
+
+COPY bin/h5mu_to_seurat.py /usr/local/bin/h5mu_to_seurat.py
+COPY bin/h5mu_to_seurat.R /usr/local/bin/h5mu_to_seurat.R
+
+RUN chmod 0755 /usr/local/bin/h5mu_to_seurat.py /usr/local/bin/h5mu_to_seurat.R \
+    && python /usr/local/bin/h5mu_to_seurat.py --version \
+    && Rscript --vanilla -e "stopifnot(requireNamespace('Seurat', quietly=TRUE)); stopifnot(requireNamespace('SeuratObject', quietly=TRUE)); stopifnot(requireNamespace('Matrix', quietly=TRUE)); stopifnot(requireNamespace('jsonlite', quietly=TRUE))" \
+    && multiqc --version
+
+ENTRYPOINT ["python", "/usr/local/bin/h5mu_to_seurat.py"]

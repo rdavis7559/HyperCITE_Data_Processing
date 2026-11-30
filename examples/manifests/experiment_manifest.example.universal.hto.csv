@@ -1,0 +1,9 @@
+experiment_id,meta_id,pool_id,sample_id,protocol,hto_enabled,gex_fastqs,ab_fastqs,probe_barcode,hashing_assignment
+Demo_Experiment_003,Meta1,Pool1,Sample1,universal,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,,HTO-1
+Demo_Experiment_003,Meta1,Pool1,Sample2,universal,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,,HTO-2
+Demo_Experiment_003,Meta1,Pool1,Sample3,universal,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,,HTO-3
+Demo_Experiment_003,Meta1,Pool1,Sample4,universal,true,/fastq/Meta1_gex_fastqs,/fastq/Meta1_ab_fastqs,,HTO-4
+Demo_Experiment_003,Meta2,Pool1,Sample5,universal,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,,HTO-1
+Demo_Experiment_003,Meta2,Pool1,Sample6,universal,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,,HTO-2
+Demo_Experiment_003,Meta2,Pool1,Sample7,universal,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,,HTO-3
+Demo_Experiment_003,Meta2,Pool1,Sample8,universal,true,/fastq/Meta2_gex_fastqs,/fastq/Meta2_ab_fastqs,,HTO-4

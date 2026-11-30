@@ -1,0 +1,93 @@
+%%metro title: Alignment
+%%metro compact_offsets: true
+%%metro center_ports: true
+%%metro line_spread: centered
+%%metro track_gap: 0.5
+%%metro line: hto_flex | HTO/Hashing Data | #1976c9
+%%metro line: gex_flex | GEX Data | #2ca25f
+%%metro line: adt_flex | ADT/Protein Data | #e31a1c
+%%metro files: ab_in | FASTQ | Protein\nReads | banner
+%%metro files: gex_in | FASTQ | RNA\nReads | banner
+%%metro dir: ab_dir | FASTQ | Protein\nDirectory
+%%metro dir: gex_dir | FASTQ | RNA\nDirectory
+%%metro dir: hto_dir | FASTQ | HTO\nDirectory
+%%metro dir: ab_dir2 | FASTQ | Protein\nDirectory
+%%metro dir: gex_dir2 | FASTQ | RNA\nDirectory
+%%metro dir: gex_dir3 | FASTQ | RNA\nDirectory
+%%metro file: sample | CSV | Sample\nMetaData
+%%metro file: probes | CSV | Flex Probe\nBarcodes
+%%metro file: probe_set | CSV | Flex\nProbe Set
+%%metro file: probes2 | CSV | Flex Probe\nBarcodes
+%%metro file: con_in1 | YAML | Experiment\nConfig
+%%metro file: con_in1 | CSV | Experiment\nManifest
+%%metro file: con_in2 | YAML | Experiment\nConfig
+%%metro file: con_in2 | CSV | Experiment\nManifest
+%%metro file: con_in3 | YAML | Experiment\nConfig
+%%metro file: con_in3 | CSV | Experiment\nManifest
+%%metro dir: genome | Genome | Genome\nIndex
+%%metro dir: genome2 | Genome | Genome\nIndex
+%%metro file: ab_ref | CSV | ADT\nReference
+%%metro file: hto_ref | CSV | HTO\nReference
+%%metro file: scrna | JSON | nf-core/scrnaseq\nParameters | banner
+%%metro file: scrna2 | JSON | nf-core/scrnaseq\nParameters | banner
+%%metro file: samplesheet | CSV | scrnaseq\nSamplesheet
+%%metro file: samplesheet2 | CSV | nf-core/scrnaseq\nSamplesheet
+%%metro file: hadge | JSON | nf-core/hadge\nParameters | banner
+%%metro file: multiqc | HTML | Report | banner
+%%metro file: multiqc2 | HTML | Report | banner
+%%metro file: raw | h5ad | Raw\nadata | banner
+%%metro file: filter | h5ad | Filtered\nadata | banner
+%%metro dir: cr_out_filter | MEX | Filtered\nCounts Matrix | banner
+%%metro dir: cr_out_raw | MEX | GEX + ADT\nRaw Counts Matrix | banner
+%%metro dir: cr_out_raw2 | MEX | GEX + HTO\nRaw Counts Matrix | banner
+%%metro grid: prep2 | 1,1
+%%metro grid: hto | 1,2
+%%metro grid: prep | 1,0
+%%metro grid: nf | 2,0
+
+graph LR
+     subgraph prep [custom/prep_scrnaseq.sh]
+        con_in1 -->|adt_flex| ab_dir
+        con_in1 -->|gex_flex| gex_dir
+        ab_dir -->|adt_flex| probes
+        gex_dir -->|gex_flex| probes
+        probes -->|adt_flex,gex_flex| samplesheet
+    end
+    subgraph nf [nf-core/scrnaseq]
+    	cr_multi[cellranger multi]
+    	qc[MultiQC]
+        mtx[MTX Conversion]
+        
+        con_in2 -->|gex_flex| genome
+        con_in2 -->|adt_flex| ab_ref
+        ab_ref -->|adt_flex| scrna
+        genome -->|gex_flex| scrna
+        scrna -->|gex_flex,adt_flex| probe_set
+        probe_set -->|gex_flex,adt_flex| cr_multi
+        
+        samplesheet -->|adt_flex,gex_flex| cr_multi  
+        
+        qc-->|gex_flex| mtx
+        cr_multi-->|gex_flex,adt_flex| qc
+        qc-->|gex_flex,adt_flex| multiqc
+        mtx-->|gex_flex| raw
+        mtx-->|gex_flex| filter
+        cr_multi-->|gex_flex,adt_flex| cr_out_raw
+    end
+    subgraph hto [custom/hto_preprocessing]
+    	con_in3[ ]
+        cr_multi2[cellranger multi]
+        qc2[MultiQC]
+        
+        con_in3 -->|hto_flex| ab_dir2
+        ab_dir2 -->|hto_flex| probes2
+        con_in3 -->|gex_flex| gex_dir2
+        gex_dir2 -->|gex_flex| probes2
+        probes2 -->|hto_flex,gex_flex| genome2
+        genome2 -->|hto_flex,gex_flex| hto_ref
+        hto_ref -->|hto_flex,gex_flex| cr_multi2
+        cr_multi2 -->|hto_flex,gex_flex| qc2
+        qc2 -->|hto_flex,gex_flex| multiqc2
+        cr_multi2 -->|hto_flex,gex_flex| cr_out_raw2
+    end
+

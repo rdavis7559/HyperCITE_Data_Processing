@@ -1,0 +1,5 @@
+{
+    "aligner": "cellrangermulti",
+    "skip_cellrangermulti_vdjref": true,
+    "skip_cellbender": true
+}
